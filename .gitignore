@@ -1,0 +1,7 @@
+*.retry
+*.swp
+.vault_pass*
+vault_pass*
+*.qcow2
+*.iso
+collections/

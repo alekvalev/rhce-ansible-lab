@@ -1,0 +1,31 @@
+<network connections='4'>
+  <name>lab</name>
+  <uuid>c6cdc80b-0ae9-4a6c-b436-df706150dc6f</uuid>
+  <forward mode='nat'>
+    <nat>
+      <port start='1024' end='65535'/>
+    </nat>
+  </forward>
+  <bridge name='virbr56' stp='on' delay='0'/>
+  <mac address='52:54:00:33:0f:bc'/>
+  <dns>
+    <host ip='192.168.56.10'>
+      <hostname>ansible-control.lab.example.com</hostname>
+    </host>
+    <host ip='192.168.56.11'>
+      <hostname>node1.lab.example.com</hostname>
+    </host>
+    <host ip='192.168.56.12'>
+      <hostname>node2.lab.example.com</hostname>
+    </host>
+    <host ip='192.168.56.13'>
+      <hostname>node3.lab.example.com</hostname>
+    </host>
+  </dns>
+  <ip address='192.168.56.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='192.168.56.100' end='192.168.56.200'/>
+    </dhcp>
+  </ip>
+</network>
+
