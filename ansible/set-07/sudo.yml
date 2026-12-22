@@ -1,0 +1,14 @@
+---
+ - name: Copy sudoers file
+   become: true
+   hosts: all
+   tasks:
+     - name: Copy using inline content
+       ansible.builtin.copy:
+          content: 'ansibleproject        ALL=(ALL)       NOPASSWD: ALL'
+          dest: /etc/sudoers.d/ansibleproject 
+          owner: root
+          mode: '0440'
+
+ 
+    

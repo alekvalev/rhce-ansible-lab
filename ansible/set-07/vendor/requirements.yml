@@ -1,0 +1,8 @@
+---
+collections:
+ - name: ansible.windows
+   version: '2.5.0'
+ - name: community.mysql
+   version: '>3.8.0,<=3.10.0'
+ - name: community.postgresql
+   version: '>=3.4.0,<4.0.0,!=3.5.0'

@@ -1,0 +1,39 @@
+---
+ - name: Manage services
+   become: true 
+   hosts: web
+   tasks:
+     - name: Install Apache
+       ansible.builtin.dnf:
+         name: httpd
+         state: present
+     - name: Enable service httpd, and not touch the state
+       ansible.builtin.service:
+         name: "{{ item }}"
+         state: started
+         enabled: yes
+       loop:
+         - httpd
+         - firewalld
+     - name: enable httpd on firewall
+       ansible.posix.firewalld:
+         service: http
+         permanent: true
+         state: enabled
+         immediate: true
+     - name: opens the firewall port 
+       ansible.posix.firewalld:
+         port: 9090/tcp
+         permanent: true
+         state: enabled
+         immediate: true
+     - name: Creates a file
+       ansible.builtin.copy:
+         owner: root
+         group: apache
+         mode: '0644'
+         content: 'Server {{ ansible_fqdn }} runs RHEL {{ ansible_distribution_version }} with {{ ansible_processor_vcpus }} CPUs'
+         dest: /var/www/html/index.html
+
+     
+   

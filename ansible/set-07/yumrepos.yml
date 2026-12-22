@@ -1,0 +1,23 @@
+---
+ - name: Setting up repositories
+   become: true
+   hosts: all
+   tasks:
+     - name: Add repository
+       ansible.builtin.yum_repository:
+          name: BASE_LOCAL
+          description: Base packages (local)
+          baseurl: http://192.168.56.1/rhel10/BaseOS/
+          gpgcheck: no
+          enabled: yes
+     - name: Add repository2
+       ansible.builtin.yum_repository:
+          name: STREAM_LOCAL
+          description: AppStream packages (local)
+          baseurl: http://192.168.56.1/rhel10/AppStream
+          gpgcheck: yes
+          gpgkey: http://192.168.56.1/rhel10/RPM-GPG-KEY-redhat-release
+          enabled: yes
+
+ 
+     

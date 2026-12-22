@@ -1,0 +1,47 @@
+---
+ - name: Installs and updates packages
+   become: true
+   hosts: db
+   tasks:
+     - name: Installs Mariadb-server and Mariadb packages
+       ansible.builtin.dnf:
+         name:
+          - mariadb
+          - mariadb-server
+         state: present
+ - name: Installs Security Tools package group
+   become: true
+   hosts: web
+   tasks:
+     - name: Install the 'Security Tools' package group
+       ansible.builtin.dnf:
+         name: '@Security Tools'
+         state: present
+ - name: Ensure chrony is installed
+   become: true
+   hosts: all
+   tasks:
+     - name: Installs chrony
+       ansible.builtin.dnf:
+         name: chrony
+         state: latest
+ - name: Ensures the cockpit package is not installed
+   become: true
+   hosts: db
+   tasks:
+     - name: Cockpit is not installed
+       ansible.builtin.dnf: 
+         name: cockpit
+         state: absent
+ - name: Update all packages
+   become: true
+   hosts: web
+   tasks:
+     - name: Upgrade all packages
+       ansible.builtin.dnf:
+         name: "*"
+         state: latest
+      
+     
+
+     
