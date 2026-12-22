@@ -1,5 +1,57 @@
 # RHCE Ansible Lab
 
-Ansible playbooks and configs from my RHCE (EX294) preparation.
+Ansible playbooks and lab configuration from my preparation for the
+Red Hat Certified Engineer exam (EX294). I am RHCSA certified (November 2026).
 
-**Lab:** RHEL 10.2 on KVM/libvirt - 1 control node + 3 managed nodes, static networking, snapshot-based resets.
+## Lab
+
+RHEL 10.2 virtual machines on KVM/libvirt, on a Fedora host.
+
+| Host | IP | Group |
+|---|---|---|
+| ansible-control | 192.168.56.10 | control node |
+| node1 | 192.168.56.11 | web |
+| node2 | 192.168.56.12 | web |
+| node3 | 192.168.56.13 | db |
+
+Each VM has 2 vCPUs and 4 GB RAM. I reset the lab from snapshots and rebuild
+the configuration from scratch for each practice set.
+
+## Repository layout
+
+- `infra/` - libvirt network, VM definitions and the snapshot reset script
+- `ansible/set-NN/` - my solutions for each practice set
+- `practice/` - practice material
+
+## Set 07
+
+| File | What it does |
+|---|---|
+| `ansible.cfg`, `inventory` | Project configuration and host groups |
+| `sudo.yml` | Passwordless sudo for the automation user |
+| `yumrepos.yml` | BaseOS and AppStream repositories, with GPG check on AppStream |
+| `pkgs.yml` | Packages, a package group, updates and removals per host group |
+| `site.yml` | Apache with services, firewall rules and a page built from Ansible facts |
+| `mycoll/`, `galaxy/`, `vendor/` | Collection requirements with pinned versions and ranges |
+
+## Running it
+
+The paths in `ansible.cfg` expect the set in `/home/ansibleproject/ansible`
+on the control node. `yumrepos.yml` expects the RHEL 10 installation media to be
+served over HTTP from the host at `http://192.168.56.1/rhel10/`.
+
+```bash
+cd /home/ansibleproject/ansible
+ansible-galaxy collection install -r mycoll/requirements.yml -p mycoll
+ansible-playbook sudo.yml -K
+ansible-playbook yumrepos.yml
+ansible-playbook pkgs.yml
+ansible-playbook site.yml
+curl http://node1.lab.example.com
+```
+
+Result:
+
+```
+Server node1.lab.example.com runs RHEL 10.2 with 2 CPUs
+```

@@ -7,7 +7,7 @@
        ansible.builtin.dnf:
          name: httpd
          state: present
-     - name: Enable service httpd, and not touch the state
+     - name: Start and enable httpd and firewalld
        ansible.builtin.service:
          name: "{{ item }}"
          state: started
@@ -15,7 +15,7 @@
        loop:
          - httpd
          - firewalld
-     - name: enable httpd on firewall
+     - name: Open http in the firewall
        ansible.posix.firewalld:
          service: http
          permanent: true
