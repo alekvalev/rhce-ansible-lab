@@ -1,0 +1,43 @@
+---
+ - name: Configure the web servers
+   become: true
+   hosts: prod
+   tasks:
+     - name: Install the latest version of Apache
+       ansible.builtin.dnf:
+         name: httpd
+         state: present
+     - name: Ensures the httpd and firewalld services are running and start automatically at boot
+       ansible.builtin.service:
+         name: "{{ item }}"
+         state: started
+         enabled: yes
+       loop:
+          - httpd
+          - firewalld
+     - name: Open the http service
+       ansible.posix.firewalld:
+         service: http
+         state: enabled
+         permanent: true
+         immediate: true
+     - name: open port 
+       ansible.posix.firewalld:
+         state: enabled
+         permanent: true
+         immediate: true
+         port: 8443/tcp
+     - name: Create index.html from host facts
+       ansible.builtin.copy:
+         content: 'Host {{ ansible_hostname }} at {{ ansible_default_ipv4.address }} has {{ ansible_memory_mb.real.total }} MB of RAM'
+         dest: /var/www/html/index.html
+         owner: apache
+         group: apache
+         mode: '0640'
+         
+
+      
+         
+         
+     
+     

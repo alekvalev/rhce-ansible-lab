@@ -1,0 +1,55 @@
+--- 
+ - name: Creates VG
+   become: true 
+   hosts: all
+   tasks:
+     - name: Create a volume group on top of /dev/vdb
+       community.general.lvg:
+          vg: data_vg
+          pvs: /dev/vdb
+ - name: Create LV
+   become: true
+   hosts: dev
+   tasks:
+     - name: Create a logical volume of 600m
+       community.general.lvol:
+          vg: data_vg
+          lv: build_lv
+          size: 600m
+     - name: Create an xfs filesystem on build_lv
+       community.general.filesystem:
+          fstype: xfs
+          dev: /dev/data_vg/build_lv
+     - name: Mount up device 
+       ansible.posix.mount:
+          path: /srv/build
+          src: /dev/data_vg/build_lv
+          fstype: xfs
+          state: mounted
+ - name: Creates LV and mounts it
+   become: true
+   hosts: prod
+   tasks:
+     - name: Create a logical volume of 1G
+       community.general.lvol:
+          vg: data_vg
+          lv: content_lv
+          size: 1G
+     - name: Create a ext4 filesystem
+       community.general.filesystem:
+          fstype: ext4
+          dev: /dev/data_vg/content_lv
+     - name: Mount up device 
+       ansible.posix.mount:
+          path: /srv/content
+          src: /dev/data_vg/content_lv
+          fstype: ext4
+          state: mounted
+
+     
+
+
+     
+
+     
+     

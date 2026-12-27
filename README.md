@@ -34,6 +34,22 @@ the configuration from scratch for each practice set.
 | `site.yml` | Apache with services, firewall rules and a page built from Ansible facts |
 | `mycoll/`, `galaxy/`, `vendor/` | Collection requirements with pinned versions and ranges |
 
+## Set 08
+
+This set uses the groups `dev` (node1) and `prod` (node2, node3).
+
+| File | What it does |
+|---|---|
+| `privileges.yml` | Passwordless sudo, validated before install |
+| `repos.yml` | BaseOS and AppStream repositories |
+| `packages.yml` | Packages, a package group, updates and removals |
+| `accounts.yml` | Groups and users, with the password in Ansible Vault |
+| `web.yml` | Apache, firewall rules and a page built from Ansible facts |
+| `storage.yml` | LVM, XFS and ext4 file systems, persistent mounts |
+
+`accounts.yml` needs a `vault.yml` that defines `nina_password`.
+`storage.yml` needs an empty disk at `/dev/vdb` on each node.
+
 ## Running it
 
 The paths in `ansible.cfg` expect the set in `/home/ansibleproject/ansible`

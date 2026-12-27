@@ -1,0 +1,23 @@
+---
+ - name: Sets up repositories on every node
+   become: true
+   hosts: all
+   tasks:
+     - name: Add repositories (1/2)
+       ansible.builtin.yum_repository:
+         name: LAB_BASE
+         description: RHEL 10 BaseOS lab
+         baseurl: http://192.168.56.1/rhel10/BaseOS
+         gpgcheck: yes
+         gpgkey: http://192.168.56.1/rhel10/RPM-GPG-KEY-redhat-release
+         enabled: yes
+         file: lab
+     - name: Add repositories (2/2)
+       ansible.builtin.yum_repository:
+         name: LAB_APPS
+         description: RHEL 10 AppStream lab
+         baseurl: http://192.168.56.1/rhel10/AppStream
+         gpgcheck: no
+         enabled: yes
+         file: lab
+

@@ -1,0 +1,50 @@
+---
+ - name: Install packages
+   become: true 
+   hosts: prod
+   tasks:
+     - name: Install PostgreSQL
+       ansible.builtin.dnf:
+         name:
+         - postgresql-server
+         - postgresql
+         state: present
+ - name: Install package group 
+   become: true
+   hosts: dev
+   tasks: 
+     - name: Install the 'Development tools' package group
+       ansible.builtin.dnf:
+         name: '@Development tools'
+         state: present
+ - name: Ensures the tmux package is installed
+   become: true
+   hosts: all
+   tasks: 
+     - name: Install tmux  
+       ansible.builtin.dnf:
+         name: tmux
+         state: latest
+ - name: Ensures the vsftpd package is not installed 
+   become: true
+   hosts: prod
+   tasks:
+     - name: Remove vsftpd
+       ansible.builtin.dnf:
+         name: vsftpd
+         state: absent
+ - name: Updates all packages
+   become: true
+   hosts: dev
+   tasks:
+     - name: Upgrade all packages
+       ansible.builtin.dnf:
+         name: "*"
+         state: latest
+
+      
+
+      
+
+
+     

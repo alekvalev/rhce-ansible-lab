@@ -1,0 +1,10 @@
+[dev]
+node1
+
+[prod]
+node2
+node3
+
+[company:children]
+dev
+prod

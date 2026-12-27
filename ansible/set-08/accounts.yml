@@ -1,0 +1,60 @@
+---
+ - name: Creates a group
+   become: true
+   hosts: all
+   tasks:
+     - name: Ensure group "devops" exists with correct gid
+       ansible.builtin.group:
+          name: devops
+          state: present
+          gid: 8000
+ - name: Creates user
+   become: true
+   hosts: dev
+   vars_files:
+     - vault.yml
+   tasks:
+     - name: Add the user 'nina' 
+       ansible.builtin.user:
+          name: nina
+          comment: Nina Developer
+          uid: 8010
+          group: devops
+          password: "{{ nina_password | password_hash('sha512') }}"
+          update_password: on_create
+ - name: Creates another user
+   become: true
+   hosts: prod
+   tasks:
+     - name: Add the user 'oscar'
+       ansible.builtin.user:
+          name: oscar
+          groups: devops
+          shell: /bin/bash
+          append: yes
+          password_expire_max: 60
+ - name: Creates system user
+   become: true
+   hosts: all
+   tasks:
+     - name: Add the user 'metrics'
+       ansible.builtin.user:
+          name: metrics
+          system: true
+          shell: /sbin/nologin
+          home: /var/lib/metrics
+ - name: Ensures user is removed
+   become: true
+   hosts: all
+   tasks:
+     - name: Ensures the user tempuser is removed
+       ansible.builtin.user:
+          name: tempuser
+          state: absent
+          remove: yes
+          
+           
+ 
+     
+
+   
