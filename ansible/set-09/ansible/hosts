@@ -1,0 +1,10 @@
+[app]
+node1
+node2
+
+[db]
+node3
+
+[site:children]
+app
+db
