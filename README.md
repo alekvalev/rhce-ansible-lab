@@ -50,6 +50,24 @@ This set uses the groups `dev` (node1) and `prod` (node2, node3).
 `accounts.yml` needs a `vault.yml` that defines `nina_password`.
 `storage.yml` needs an empty disk at `/dev/vdb` on each node.
 
+## Set 09
+
+This set uses the groups `app` (node1, node2) and `db` (node3).
+
+| File | What it does |
+|---|---|
+| `ansible.cfg`, `hosts` | Project configuration and host groups |
+| `sudoers.yml` | Passwordless sudo, validated before install |
+| `yumrepos.yml` | BaseOS and AppStream repositories in one file |
+| `software.yml` | Packages, a package group, updates and removals |
+| `users.yml` | A group, users, a system account and a removed account |
+| `httpd.yml` | Apache, firewall rules and a page built from Ansible facts |
+| `disks.yml` | LVM, ext4 and XFS file systems, persistent mounts |
+| `content/requirements.yml` | Collection requirements with version ranges |
+| `github-reqs.yml` | The same collections from GitHub, used while Galaxy was down |
+
+`disks.yml` needs an empty disk at `/dev/vdb` on each node.
+
 ## Running it
 
 The paths in `ansible.cfg` expect the set in `/home/ansibleproject/ansible`
