@@ -1,0 +1,59 @@
+---
+ - name: Creates VG
+   become: true 
+   hosts: all
+   tasks:
+    - name: Create a volume group on top of /dev/vdb with physical extent size = 32MB
+      community.general.lvg:
+        vg: store_vg
+        pvs: /dev/vdb
+ - name: Creates LV and formats it
+   become: true
+   hosts: app
+   tasks:
+    - name: Create a logical volume of 800mb
+      community.general.lvol:
+        vg: store_vg
+        lv: logs_lv
+        size: 800m
+    - name: Create a filesystem 
+      community.general.filesystem:
+        dev: /dev/store_vg/logs_lv
+        fstype: ext4
+    - name: Mount up device
+      ansible.posix.mount:
+        path: /srv/logs
+        src: /dev/store_vg/logs_lv
+        fstype: ext4
+        state: mounted
+ - name: Creates another LV
+   become: true
+   hosts: db 
+   tasks:
+    - name: Create a logical volume of 1,5G
+      community.general.lvol:
+        vg: store_vg
+        lv: dbdata_lv
+        size: 1.5g
+    - name: Create a xfs filesystem 
+      community.general.filesystem:
+        fstype: xfs
+        dev: /dev/store_vg/dbdata_lv
+    - name: Mount and bind a volume
+      ansible.posix.mount:
+        path: /srv/dbdata
+        src: /dev/store_vg/dbdata_lv
+        state: mounted
+        fstype: xfs
+
+    
+
+    
+
+     
+
+    
+     
+    
+    
+      

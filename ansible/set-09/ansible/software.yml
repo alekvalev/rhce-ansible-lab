@@ -1,0 +1,49 @@
+---
+ - name: Installs packages
+   become: true
+   hosts: db
+   tasks:
+     - name: Install the latest version of Apache and MariaDB
+       ansible.builtin.dnf:
+         name:
+         - mariadb-server
+         - mariadb
+         state: present
+ - name: Installs package group
+   become: true
+   hosts: app
+   tasks:
+     - name: Install the 'Security tools' package group
+       ansible.builtin.dnf:
+         name: '@Security tools'
+         state: present
+ - name: Ensures all managed nodes have the newest available version of the rsync package
+   become: true
+   hosts: all
+   tasks:
+     - name: Install the latest version of rsync
+       ansible.builtin.dnf:
+         name: rsync
+         state: latest
+ - name: Ensures hosts in the db host group do not have the telnet package
+   become: true
+   hosts: db
+   tasks:
+     - name: Uninstall telnet
+       ansible.builtin.dnf:
+         name: telnet
+         state: absent
+ - name: Updates all packages
+   become: true
+   hosts: app
+   tasks: 
+     - name: Upgrade all packages
+       ansible.builtin.dnf:
+         name: "*"
+         state: latest
+ 
+  
+      
+     
+ 
+     

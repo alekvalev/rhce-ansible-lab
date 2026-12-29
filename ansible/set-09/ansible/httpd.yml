@@ -1,0 +1,47 @@
+---
+ - name: Manages packages and services
+   become: true
+   hosts: app
+   tasks:
+     - name: Install Apache
+       ansible.builtin.dnf:
+         name: httpd
+         state: present
+     - name: Start service httpd, if not started
+       ansible.builtin.service:
+         name: "{{ item }}"
+         state: started
+         enabled: yes
+       loop:
+          - httpd
+          - firewalld
+     - name: permanently enable https service, also enable it immediately if possible
+       ansible.posix.firewalld:
+         service: http
+         state: enabled
+         permanent: true
+         immediate: true
+     - name: permit traffic in default zone on port 8081/tcp
+       ansible.posix.firewalld:
+         port: 8081/tcp
+         permanent: true
+         state: enabled
+         immediate: true
+     - name: Copy using inline content
+       ansible.builtin.copy:
+         content: 'Node {{ ansible_fqdn }} at {{ ansible_default_ipv4.address }} runs kernel {{ ansible_kernel }} with {{ ansible_processor_vcpus }} CPUs'
+         dest: /var/www/html/index.html
+         owner: root
+         group: apache
+         mode: '0640'
+
+         
+     
+
+     
+ 
+ 
+      
+
+
+     

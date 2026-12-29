@@ -1,0 +1,57 @@
+---
+ - name: Creates a group
+   become: true
+   hosts: all
+   tasks:
+     - name: Ensure group "operators" exists with correct gid
+       ansible.builtin.group:
+         name: operators
+         state: present
+         gid: 7000
+ - name: Creates an user
+   become: true
+   hosts: db
+   tasks:
+     - name: Add the user 'elena' with a specific uid and a primary group of 'operators'
+       ansible.builtin.user:
+         name: elena
+         comment: Elena Operator
+         uid: 7010
+         group: operators
+         password: "{{ 'Gr33n!Field' | password_hash('sha512') }}"
+         update_password: on_create
+ - name: Creates another user
+   become: true
+   hosts: app
+   tasks: 
+     - name: Add the user 'martin'
+       ansible.builtin.user:
+         name: martin
+         shell: /bin/bash
+         groups: operators
+         append: yes
+         password_expire_max: 45
+ - name: Creates system account 
+   become: true
+   hosts: all
+   tasks:
+     - name: Add the system account 'collector'
+       ansible.builtin.user:
+         name: collector
+         shell: /sbin/nologin
+         system: true
+         home: /var/lib/collector
+     - name: Ensures the account olduser does not exist on any managed node
+       ansible.builtin.user:
+         name: olduser
+         state: absent
+         remove: yes
+
+         
+         
+         
+         
+         
+         
+      
+     
