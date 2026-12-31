@@ -1,0 +1,11 @@
+---
+collections:
+  - name: https://github.com/ansible-collections/ansible.posix.git
+    type: git
+    version: 1.6.1
+  - name: https://github.com/ansible-collections/community.general.git
+    type: git
+    version: 10.7.5
+  - name: https://github.com/ansible-collections/community.crypto.git
+    type: git
+    version: 2.26.3

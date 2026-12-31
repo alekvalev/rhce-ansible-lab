@@ -68,6 +68,25 @@ This set uses the groups `app` (node1, node2) and `db` (node3).
 
 `disks.yml` needs an empty disk at `/dev/vdb` on each node.
 
+## Set 10
+
+This set uses the groups `apps` (node1, node3) and `cache` (node2), both in `cluster`.
+
+| File | What it does |
+|---|---|
+| `ansible.cfg`, `servers` | Project configuration and host groups |
+| `privilege.yml` | Passwordless sudo, validated before install |
+| `repositories.yml` | BaseOS and AppStream repositories, each in its own file |
+| `packages.yml` | Packages, a package group, updates and removals |
+| `accounts.yml` | A group, users, a system account and a removed account |
+| `frontend.yml` | Apache, firewall rules and a page built from Ansible facts |
+| `volumes.yml` | LVM, XFS and ext4 file systems, persistent mounts |
+| `addons/requirements.yml` | Collection requirements with version ranges |
+| `requirements-git.yml` | The same collections from GitHub, used while Galaxy was down |
+
+`volumes.yml` needs an empty disk at `/dev/vdb` on each node.
+The password in `accounts.yml` is only for this practice lab.
+
 ## Running it
 
 The paths in `ansible.cfg` expect the set in `/home/ansibleproject/ansible`

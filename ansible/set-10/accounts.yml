@@ -1,0 +1,60 @@
+---
+ - name: Creates group
+   become: true 
+   hosts: all
+   tasks:
+     - name: Ensure group "auditors" exists with correct gid
+       ansible.builtin.group:
+         name: auditors
+         state: present
+         gid: 6500
+ - name: Creates user
+   become: true
+   hosts: apps
+   tasks:
+     - name: Add the user 'viktor' with a specific uid and a primary group of 'auditors'
+       ansible.builtin.user:
+         name: viktor
+         comment: Viktor Auditor
+         uid: 6510
+         group: auditors
+         password: "{{ 'Bl4ck!Harbor' | password_hash('sha512') }}" 
+         update_password: on_create
+ - name: Creates another user
+   become: true
+   hosts: cache
+   tasks:
+     - name: Add the user 'lena'
+       ansible.builtin.user:
+         name: lena
+         shell: /bin/bash
+         groups: auditors,wheel
+         append: yes
+         password_expire_min: 2
+         password_expire_max: 30
+ - name: Creates system account
+   become: true
+   hosts: all
+   tasks:
+     - name: Add the user 'exporter' 
+       ansible.builtin.user:
+         name: exporter
+         shell: /sbin/nologin
+         home: /var/lib/exporter
+         system: true
+ - name: Esnures account doesn't exist 
+   become: true
+   hosts: all
+   tasks:
+     - name: Remove the user 'contractor'
+       ansible.builtin.user:
+         name: contractor
+         state: absent
+         remove: yes
+  
+  
+       
+ 
+     
+
+     

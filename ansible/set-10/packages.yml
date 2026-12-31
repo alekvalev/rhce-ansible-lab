@@ -1,0 +1,48 @@
+---
+ - name: Installs packages
+   become: true 
+   hosts: cache
+   tasks:
+     - name: Installs the valkey and haproxy packages
+       ansible.builtin.dnf:
+          name: "{{ item }}"
+          state: present
+       loop:
+          - valkey
+          - haproxy
+ - name: Installs package group
+   become: true
+   hosts: apps
+   tasks:
+     - name: Install the 'RPM Development Tools' package group
+       ansible.builtin.dnf:
+          name: '@RPM Development Tools'
+          state: present
+ - name: Newest available version of package
+   become: true
+   hosts: all
+   tasks: 
+     - name: Installs the latesrt version of vim-enhanced
+       ansible.builtin.dnf:
+          name: 'vim-enhanced'
+          state: latest
+ - name: Ensures hosts do not have a package
+   become: true
+   hosts: apps
+   tasks:
+     - name: Not having the tcpdump package
+       ansible.builtin.dnf:
+          name: 'tcpdump'
+          state: absent
+ - name: Brings all the packages up to date
+   become: true
+   hosts: cache
+   tasks:
+     - name: Upgrade all packages
+       ansible.builtin.dnf:
+          name: "*"
+          state: latest
+       
+  
+     
+     

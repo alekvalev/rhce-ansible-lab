@@ -1,0 +1,54 @@
+---
+ - name: Creates VG
+   become: true
+   hosts: all
+   tasks:
+     - name: Create a volume group on top of /dev/vdb with physical extent size = 8MiB
+       community.general.lvg:
+         vg: pool_vg
+         pvs: /dev/vdb
+         pesize: 8
+ - name: Creates LV
+   become: true
+   hosts: apps
+   tasks:
+     - name: Create a logical volume of 640m
+       community.general.lvol:
+         vg: pool_vg
+         lv: share_lv
+         size: 640
+     - name: Create a ext2 filesystem on /dev/vdb
+       community.general.filesystem:
+         fstype: xfs
+         dev: /dev/pool_vg/share_lv
+     - name: Mount up device
+       ansible.posix.mount:
+         path: /srv/share
+         src: /dev/pool_vg/share_lv
+         fstype: xfs
+         state: mounted
+ - name: Creates a LV 
+   become : true
+   hosts: cache
+   tasks:
+     - name: Create a logical volume of 1gb
+       community.general.lvol:
+         vg: pool_vg
+         lv: cache_lv
+         size: 1g
+     - name: Create a ext4 filesystem
+       community.general.filesystem:
+         fstype: ext4
+         dev: /dev/pool_vg/cache_lv
+     - name: Mount up device
+       ansible.posix.mount:
+         path: /srv/cache
+         src: /dev/pool_vg/cache_lv
+         fstype: ext4
+         state: mounted
+
+
+
+
+     
+     

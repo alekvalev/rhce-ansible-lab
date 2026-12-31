@@ -1,0 +1,27 @@
+---
+ - name: Configures two repositories
+   become: true
+   hosts: all
+   tasks:
+     - name: Add multiple repositories into the same file (1/2)
+       ansible.builtin.yum_repository:
+         name: CORP_BASE
+         description: Corporate BaseOS mirror
+         file: corp-base
+         baseurl: http://192.168.56.1/rhel10/BaseOS
+         gpgcheck: yes
+         gpgkey: http://192.168.56.1/rhel10/RPM-GPG-KEY-redhat-release
+         enabled: yes
+     - name: Add multiple repositories into the same file (2/2)
+       ansible.builtin.yum_repository:
+         name: CORP_APPS
+         description: Corporate AppStream mirror
+         file: corp-apps
+         baseurl: http://192.168.56.1/rhel10/AppStream
+         gpgcheck: yes
+         gpgkey: http://192.168.56.1/rhel10/RPM-GPG-KEY-redhat-release
+         enabled: yes
+
+
+
+     

@@ -1,0 +1,10 @@
+[apps]
+node1
+node3
+
+[cache]
+node2
+
+[cluster:children]
+apps
+cache
