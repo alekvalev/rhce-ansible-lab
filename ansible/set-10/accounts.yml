@@ -42,7 +42,7 @@
          shell: /sbin/nologin
          home: /var/lib/exporter
          system: true
- - name: Esnures account doesn't exist 
+ - name: Ensures account doesn't exist 
    become: true
    hosts: all
    tasks:

@@ -22,7 +22,7 @@
    become: true
    hosts: all
    tasks: 
-     - name: Installs the latesrt version of vim-enhanced
+     - name: Installs the latest version of vim-enhanced
        ansible.builtin.dnf:
           name: 'vim-enhanced'
           state: latest

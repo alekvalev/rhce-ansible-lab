@@ -17,7 +17,7 @@
          vg: pool_vg
          lv: share_lv
          size: 640
-     - name: Create a ext2 filesystem on /dev/vdb
+     - name: Create an xfs filesystem on share_lv
        community.general.filesystem:
          fstype: xfs
          dev: /dev/pool_vg/share_lv
@@ -36,7 +36,7 @@
          vg: pool_vg
          lv: cache_lv
          size: 1g
-     - name: Create a ext4 filesystem
+     - name: Create an ext4 filesystem
        community.general.filesystem:
          fstype: ext4
          dev: /dev/pool_vg/cache_lv
